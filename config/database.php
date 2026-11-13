@@ -17,7 +17,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'sqlite'),
+    'default' => env('DB_CONNECTION', 'app'),
 
     /*
     |--------------------------------------------------------------------------
@@ -42,6 +42,28 @@ return [
             'journal_mode' => null,
             'synchronous' => null,
             'transaction_mode' => 'DEFERRED',
+        ],
+
+        'app' => [
+            'driver' => 'sqlite',
+            'url' => env('DB_URL'),
+            'database' => env('APP_DB_DATABASE', database_path('database.sqlite')),
+            'prefix' => '',
+            'foreign_key_constraints' => true,
+        ],
+
+        'prd' => [
+            'driver' => 'sqlsrv',
+            'host' => env('PRD_DB_HOST', '172.16.0.199'),
+            'port' => env('PRD_DB_PORT', '1433'),
+            'database' => env('PRD_DB_DATABASE', 'PRD'),
+            'username' => env('PRD_DB_USERNAME'),
+            'password' => env('PRD_DB_PASSWORD'),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'encrypt' => env('PRD_DB_ENCRYPT', 'yes'),
+            'trust_server_certificate' => env('PRD_DB_TRUST_SERVER_CERTIFICATE', 'true'),
         ],
 
         'mysql' => [
