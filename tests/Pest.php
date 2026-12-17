@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /*
@@ -44,7 +45,35 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function createErmUser(array $attributes = []): int
 {
-    // ..
+    return DB::connection('prd')->table('prd.ZPR_USERS')->insertGetId(array_merge([
+        'MANDT' => '888',
+        'USERID' => 'TEST.USER',
+        'PWD' => 'secret123',
+        'STATUS' => 1,
+        'FNAME' => 'Test',
+        'LNAME' => 'User',
+        'MNAME' => null,
+        'ERMGRP' => 'SMD',
+        'OMSLEVEL' => 1,
+        'PERNR' => '00001234',
+        'LGORT' => '3603',
+        'WERKS' => '3600',
+    ], $attributes), 'ID');
+}
+
+function grantCcr2Screen(string $group, string $scode = 'CCR.php?ttype=2'): void
+{
+    DB::connection('prd')->table('prd.ZPR_ERMGRP')->insert([
+        'GRP' => $group,
+        'SCODE' => $scode,
+    ]);
+}
+
+function grantCcr2Admin(string $userId): void
+{
+    DB::connection('app')->table('ccr2_admins')->insert([
+        'USERID' => $userId,
+    ]);
 }
